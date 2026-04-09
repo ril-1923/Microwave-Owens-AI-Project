@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Microwave Buying Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <style>
+      * { box-sizing: border-box; }
+      body { font-family: 'Montserrat', sans-serif; background-color: #f0fdf4; color: #14532d; }
+
+      .navbar {
+        background: linear-gradient(135deg, #052e16 0%, #166534 60%, #15803d 100%);
+        padding: 1rem 0;
+        box-shadow: 0 4px 20px rgba(5,46,22,0.5);
+      }
+      .navbar-brand { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; color: #fff !important; }
+      .navbar-brand span { color: #86efac; }
+      .nav-link { color: rgba(255,255,255,0.85) !important; font-weight: 600; font-size: 0.88rem; letter-spacing: 0.3px; padding: 0.4rem 1rem !important; border-radius: 6px; transition: all 0.2s; }
+      .nav-link:hover, .nav-link.active { color: #86efac !important; background: rgba(255,255,255,0.1); }
+      .navbar-toggler { border-color: rgba(255,255,255,0.4); }
+      .navbar-toggler-icon { filter: invert(1); }
+
+      .page-hero {
+        background: linear-gradient(135deg, #052e16 0%, #166534 60%, #15803d 100%);
+        color: #fff; padding: 80px 0 60px; position: relative; overflow: hidden;
+      }
+      .page-hero::before { content: ''; position: absolute; top: -30%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(134,239,172,0.15) 0%, transparent 70%); border-radius: 50%; }
+      .hero-pill { display: inline-block; background: rgba(134,239,172,0.2); border: 1px solid rgba(134,239,172,0.4); color: #86efac; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 50px; margin-bottom: 1rem; }
+      .page-hero h1 { font-family: 'Merriweather', serif; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+      .page-hero h1 span { color: #86efac; }
+      .page-hero p.lead { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.85); max-width: 540px; line-height: 1.75; }
+      .btn-green { background: #16a34a; border: none; color: #fff; font-weight: 700; padding: 14px 34px; border-radius: 8px; font-size: 0.95rem; transition: all 0.3s; box-shadow: 0 8px 24px rgba(22,163,74,0.5); letter-spacing: 0.3px; }
+      .btn-green:hover { background: #86efac; color: #052e16; transform: translateY(-2px); }
+      .btn-outline-green { background: transparent; border: 2px solid rgba(255,255,255,0.45); color: #fff; font-weight: 700; padding: 12px 32px; border-radius: 8px; font-size: 0.95rem; transition: all 0.3s; }
+      .btn-outline-green:hover { border-color: #86efac; color: #86efac; }
+
+      .section-tag { display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #16a34a; margin-bottom: 0.8rem; }
+      .section-title { font-family: 'Merriweather', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; color: #052e16; line-height: 1.3; }
+
+      /* QUIZ */
+      .quiz-section { padding: 90px 0; background: #f0fdf4; }
+      .quiz-card { background: #fff; border-radius: 20px; padding: 40px; border: 1px solid #bbf7d0; box-shadow: 0 8px 32px rgba(5,46,22,0.08); max-width: 720px; margin: 0 auto; }
+      .quiz-step { display: none; }
+      .quiz-step.active { display: block; }
+      .quiz-question { font-family: 'Merriweather', serif; font-size: 1.25rem; color: #052e16; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.5; }
+      .quiz-option { display: block; background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; font-weight: 600; color: #14532d; }
+      .quiz-option:hover, .quiz-option.selected { background: #dcfce7; border-color: #16a34a; color: #052e16; }
+      .quiz-progress { height: 6px; background: #dcfce7; border-radius: 50px; margin-bottom: 28px; overflow: hidden; }
+      .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #86efac); border-radius: 50px; transition: width 0.4s ease; }
+      .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+      .quiz-result { background: linear-gradient(135deg, #dcfce7, #f0fdf4); border: 2px solid #16a34a; border-radius: 14px; padding: 28px; text-align: center; display: none; }
+      .quiz-result h4 { font-family: 'Merriweather', serif; color: #052e16; margin-bottom: 0.6rem; font-size: 1.4rem; }
+      .quiz-result p { color: #166534; font-size: 0.95rem; }
+      .result-badge { display: inline-block; background: #16a34a; color: #fff; font-weight: 800; font-size: 1.1rem; padding: 10px 24px; border-radius: 50px; margin-bottom: 12px; }
+
+      /* BUDGET GUIDE */
+      .budget-section { padding: 90px 0; background: linear-gradient(180deg, #fff 0%, #dcfce7 100%); }
+      .budget-tier {
+        border-radius: 16px; overflow: hidden;
+        border: 2px solid #bbf7d0; transition: all 0.3s;
+        box-shadow: 0 4px 16px rgba(5,46,22,0.07);
+        height: 100%;
+      }
+      .budget-tier:hover { border-color: #16a34a; transform: translateY(-5px); box-shadow: 0 16px 40px rgba(22,163,74,0.15); }
+      .budget-tier.featured { border-color: #16a34a; box-shadow: 0 8px 32px rgba(22,163,74,0.2); }
+      .budget-header { padding: 24px 24px 20px; background: #f0fdf4; border-bottom: 1px solid #bbf7d0; }
+      .budget-tier.featured .budget-header { background: linear-gradient(135deg, #052e16, #166534); color: #fff; }
+      .budget-tier.featured .budget-label { color: #86efac; }
+      .budget-tier.featured .budget-price { color: #fff; }
+      .budget-tier.featured .budget-desc { color: rgba(255,255,255,0.75); }
+      .budget-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #16a34a; margin-bottom: 8px; display: block; }
+      .budget-price { font-family: 'Merriweather', serif; font-size: 2rem; font-weight: 700; color: #052e16; margin-bottom: 4px; }
+      .budget-desc { font-size: 0.85rem; color: #4b7c5c; }
+      .budget-body { padding: 24px; background: #fff; }
+      .budget-list { list-style: none; padding: 0; margin: 0; }
+      .budget-list li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f0fdf4; font-size: 0.88rem; color: #14532d; }
+      .budget-list li:last-child { border-bottom: none; }
+      .budget-list li i { color: #16a34a; margin-top: 2px; flex-shrink: 0; }
+      .best-for { display: inline-block; background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 50px; margin-top: 14px; }
+
+      /* TOP BRANDS */
+      .brands-section { padding: 90px 0; background: #052e16; color: #fff; }
+      .brands-section .section-title { color: #86efac; }
+      .brands-section .section-tag { color: rgba(134,239,172,0.7); }
+      .brand-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(134,239,172,0.2); border-radius: 14px; padding: 28px 22px; transition: all 0.3s; text-align: center; height: 100%; }
+      .brand-card:hover { background: rgba(134,239,172,0.08); border-color: rgba(134,239,172,0.5); transform: translateY(-4px); }
+      .brand-initial { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #166534, #15803d); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.6rem; font-weight: 800; color: #86efac; font-family: 'Merriweather', serif; }
+      .brand-card h5 { color: #fff; font-weight: 700; margin-bottom: 0.4rem; font-size: 1rem; }
+      .brand-card p { color: rgba(255,255,255,0.6); font-size: 0.83rem; line-height: 1.5; margin-bottom: 1rem; }
+      .brand-tag { display: inline-block; background: rgba(134,239,172,0.15); border: 1px solid rgba(134,239,172,0.3); color: #86efac; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 50px; }
+
+      /* CHECKLIST */
+      .checklist-section { padding: 90px 0; background: #f0fdf4; }
+      .checklist-group { background: #fff; border-radius: 16px; padding: 30px; border: 1px solid #bbf7d0; box-shadow: 0 4px 16px rgba(5,46,22,0.06); }
+      .checklist-group h5 { font-family: 'Merriweather', serif; color: #052e16; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+      .checklist-group h5 i { color: #16a34a; font-size: 1.2rem; }
+      .check-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0fdf4; cursor: pointer; user-select: none; }
+      .check-item:last-child { border-bottom: none; }
+      .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: #16a34a; cursor: pointer; flex-shrink: 0; }
+      .check-item label { font-size: 0.9rem; color: #14532d; cursor: pointer; font-weight: 500; line-height: 1.4; }
+      .check-item.done label { text-decoration: line-through; color: #4b7c5c; }
+      .checklist-progress-wrap { margin-bottom: 24px; }
+      .checklist-progress-bar { height: 8px; background: #dcfce7; border-radius: 50px; overflow: hidden; }
+      .checklist-progress-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #86efac); border-radius: 50px; transition: width 0.4s; }
+      .checklist-count { font-size: 0.82rem; color: #4b7c5c; font-weight: 600; margin-bottom: 8px; }
+
+      /* TIPS SECTION */
+      .tips-section { padding: 90px 0; background: linear-gradient(180deg, #fff 0%, #f0fdf4 100%); }
+      .tip-card { background: #fff; border-radius: 14px; padding: 28px 24px; border-left: 5px solid #16a34a; box-shadow: 0 4px 14px rgba(5,46,22,0.07); transition: all 0.3s; margin-bottom: 20px; display: flex; gap: 18px; }
+      .tip-card:hover { transform: translateX(6px); box-shadow: 0 8px 28px rgba(22,163,74,0.14); }
+      .tip-num { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; flex-shrink: 0; }
+      .tip-card h6 { font-weight: 700; color: #052e16; margin-bottom: 6px; font-size: 0.95rem; }
+      .tip-card p { color: #4b7c5c; font-size: 0.87rem; line-height: 1.6; margin: 0; }
+
+      .faq-section { padding: 90px 0; background: #052e16; color: #fff; }
+      .faq-section .section-title { color: #86efac; }
+      .faq-section .section-tag { color: rgba(134,239,172,0.7); }
+      .accordion-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(134,239,172,0.15) !important; border-radius: 10px !important; margin-bottom: 10px; overflow: hidden; }
+      .accordion-button { background: transparent !important; color: #f0fdf4 !important; font-weight: 600; font-size: 0.95rem; font-family: 'Montserrat', sans-serif; box-shadow: none !important; padding: 18px 20px; }
+      .accordion-button:not(.collapsed) { color: #86efac !important; }
+      .accordion-button::after { filter: invert(1) sepia(1) saturate(5) hue-rotate(80deg); }
+      .accordion-body { background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.75); font-size: 0.9rem; line-height: 1.7; padding: 4px 20px 18px; }
+
+      .cta-section { padding: 80px 0; background: linear-gradient(135deg, #16a34a, #052e16); text-align: center; color: #fff; }
+      .cta-section h2 { font-family: 'Merriweather', serif; font-size: 2.3rem; font-weight: 700; margin-bottom: 1rem; }
+      .cta-section p { color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-bottom: 2rem; }
+
+      footer { background: #052e16; color: rgba(255,255,255,0.7); padding: 50px 0 24px; border-top: 1px solid rgba(134,239,172,0.1); }
+      footer h5 { font-family: 'Merriweather', serif; color: #86efac; font-weight: 700; margin-bottom: 1rem; }
+      footer a { color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 8px; font-size: 0.88rem; transition: color 0.2s; }
+      footer a:hover { color: #86efac; }
+      .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 30px; text-align: center; font-size: 0.84rem; }
+    </style>
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-broadcast-pin me-2"></i>Micro<span>Wave</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto gap-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="features.html">Features & Types</a></li>
+            <li class="nav-item"><a class="nav-link active" href="guide.html">Buying Guide</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 position-relative" style="z-index:1">
+            <div class="hero-pill"><i class="bi bi-bookmark-check-fill me-1"></i> Expert Advice</div>
+            <h1>Your Complete <span>Microwave</span> Buying Guide</h1>
+            <p class="lead">Don't overspend or undersell yourself. Our step-by-step guide covers every factor — from budget and capacity to brand reliability — so you can buy with total confidence.</p>
+            <div class="d-flex gap-3 flex-wrap mt-4">
+              <a href="#quiz" class="btn btn-green">Take the Quiz <i class="bi bi-arrow-right ms-1"></i></a>
+              <a href="#checklist" class="btn btn-outline-green">View Checklist</a>
+            </div>
+          </div>
+          <div class="col-lg-6 text-center position-relative" style="z-index:1">
+            <img src="https://images.pexels.com/photos/4397912/pexels-photo-4397912.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Buying Guide" style="border-radius:20px;box-shadow:0 30px 80px rgba(5,46,22,0.6);width:100%;max-width:500px;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz-section" id="quiz">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-tag">Find Your Match</span>
+          <h2 class="section-title">Which Microwave Is Right for You?</h2>
+          <p style="color:#4b7c5c;max-width:520px;margin:0.8rem auto 0;font-size:0.98rem;line-height:1.7;">Answer 4 quick questions and we'll recommend the best microwave type for your specific needs.</p>
+        </div>
+        <div class="quiz-card">
+          <div class="checklist-count" id="quiz-progress-label">Question 1 of 4</div>
+          <div class="quiz-progress">
+            <div class="quiz-progress-fill" id="quiz-bar" style="width:25%"></div>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="quiz-step active" id="step1">
+            <div class="quiz-question">How large is your household?</div>
+            <label class="quiz-option" data-val="small"><i class="bi bi-person me-2"></i> 1–2 people — small portions, occasional use</label>
+            <label class="quiz-option" data-val="medium"><i class="bi bi-people me-2"></i> 3–4 people — regular daily cooking</label>
+            <label class="quiz-option" data-val="large"><i class="bi bi-people-fill me-2"></i> 5+ people — large meals, heavy use</label>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="quiz-step" id="step2">
+            <div class="quiz-question">What will you mostly use it for?</div>
+            <label class="quiz-option" data-val="reheat"><i class="bi bi-thermometer me-2"></i> Reheating & defrosting leftovers</label>
+            <label class="quiz-option" data-val="cook"><i class="bi bi-fire me-2"></i> Actual cooking — casseroles, grilling</label>
+            <label class="quiz-option" data-val="bake"><i class="bi bi-egg-fried me-2"></i> Baking & roasting — full oven replacement</label>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="quiz-step" id="step3">
+            <div class="quiz-question">What is your budget range?</div>
+            <label class="quiz-option" data-val="budget"><i class="bi bi-currency-dollar me-2"></i> Under $150 — basic and affordable</label>
+            <label class="quiz-option" data-val="mid"><i class="bi bi-currency-dollar me-2"></i><i class="bi bi-currency-dollar me-2"></i> $150–$400 — good features without overspending</label>
+            <label class="quiz-option" data-val="premium"><i class="bi bi-gem me-2"></i> $400+ — premium, smart, multi-function</label>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="quiz-step" id="step4">
+            <div class="quiz-question">How much counter space do you have?</div>
+            <label class="quiz-option" data-val="limited"><i class="bi bi-square me-2"></i> Very limited — small countertop only</label>
+            <label class="quiz-option" data-val="moderate"><i class="bi bi-square me-2"></i> Moderate — standard countertop space</label>
+            <label class="quiz-option" data-val="above"><i class="bi bi-layout-sidebar-reverse me-2"></i> I have space above the stove (OTR option)</label>
+          </div>
+
+          <!-- Result -->
+          <div class="quiz-result" id="quiz-result">
+            <div class="result-badge" id="result-type">Solo Microwave</div>
+            <h4>Our Recommendation</h4>
+            <p id="result-desc">Based on your answers, a solo microwave is the ideal choice.</p>
+            <a href="features.html#types" class="btn btn-green mt-2">Learn More About This Type</a>
+          </div>
+
+          <div class="quiz-nav" id="quiz-nav">
+            <button class="btn btn-outline-secondary btn-sm" id="quiz-back" style="display:none;" onclick="quizBack()">
+              <i class="bi bi-arrow-left me-1"></i> Back
+            </button>
+            <div></div>
+            <button class="btn btn-green btn-sm" id="quiz-next" onclick="quizNext()">
+              Next <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUDGET TIERS -->
+    <section class="budget-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-tag">Spend Smart</span>
+          <h2 class="section-title">Budget Tiers & What You Get</h2>
+          <p style="color:#4b7c5c;max-width:540px;margin:0.8rem auto 0;font-size:0.98rem;line-height:1.7;">Every price point offers real value. Here is what to expect — and what to look for — at each budget level.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="budget-tier">
+              <div class="budget-header">
+                <span class="budget-label">Entry Level</span>
+                <div class="budget-price">Under $150</div>
+                <p class="budget-desc mb-0">Efficient, reliable basics for everyday tasks</p>
+              </div>
+              <div class="budget-body">
+                <ul class="budget-list">
+                  <li><i class="bi bi-check-circle-fill"></i> 700–800W power output</li>
+                  <li><i class="bi bi-check-circle-fill"></i> 0.5–0.9 cu. ft. capacity</li>
+                  <li><i class="bi bi-check-circle-fill"></i> 5–10 power levels</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Auto defrost programs</li>
+                  <li><i class="bi bi-x-circle" style="color:#dc2626"></i> No sensor cooking</li>
+                  <li><i class="bi bi-x-circle" style="color:#dc2626"></i> No grilling or baking</li>
+                </ul>
+                <span class="best-for">Best For: Singles &amp; small households</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="budget-tier featured">
+              <div class="budget-header">
+                <span class="budget-label">Mid Range</span>
+                <div class="budget-price">$150–$400</div>
+                <p class="budget-desc mb-0">The sweet spot for most households</p>
+              </div>
+              <div class="budget-body">
+                <ul class="budget-list">
+                  <li><i class="bi bi-check-circle-fill"></i> 900–1,100W power</li>
+                  <li><i class="bi bi-check-circle-fill"></i> 1.0–1.6 cu. ft. capacity</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Sensor cooking technology</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Inverter technology option</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Grill function (select models)</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Multiple auto-cook menus</li>
+                </ul>
+                <span class="best-for" style="background:#dcfce7;border-color:#16a34a;color:#052e16;">Best For: Most families</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="budget-tier">
+              <div class="budget-header">
+                <span class="budget-label">Premium</span>
+                <div class="budget-price">$400+</div>
+                <p class="budget-desc mb-0">Flagship features and smart technology</p>
+              </div>
+              <div class="budget-body">
+                <ul class="budget-list">
+                  <li><i class="bi bi-check-circle-fill"></i> 1,100–1,250W power</li>
+                  <li><i class="bi bi-check-circle-fill"></i> 1.6–2.2 cu. ft. capacity</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Smart Wi-Fi &amp; app control</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Convection baking &amp; air fry</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Alexa/Google Home integration</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Premium stainless interior</li>
+                </ul>
+                <span class="best-for">Best For: Serious cooks &amp; smart homes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP BRANDS -->
+    <section class="brands-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-tag">Trusted Names</span>
+          <h2 class="section-title">Top Microwave Brands</h2>
+          <p style="color:rgba(255,255,255,0.65);max-width:520px;margin:0.8rem auto 0;font-size:0.95rem;line-height:1.7;">These brands consistently deliver quality, reliability, and value across all price segments.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="brand-card">
+              <div class="brand-initial">P</div>
+              <h5>Panasonic</h5>
+              <p>Pioneer of inverter technology. Known for even, consistent cooking.</p>
+              <span class="brand-tag">Inverter Tech</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="brand-card">
+              <div class="brand-initial">LG</div>
+              <h5>LG Electronics</h5>
+              <p>Smart features and NeoChef technology for precise heating.</p>
+              <span class="brand-tag">Smart &amp; IoT</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="brand-card">
+              <div class="brand-initial">S</div>
+              <h5>Samsung</h5>
+              <p>Ceramic enamel interiors that are easy to clean and scratch-resistant.</p>
+              <span class="brand-tag">Easy Clean</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="brand-card">
+              <div class="brand-initial">T</div>
+              <h5>Toshiba</h5>
+              <p>Excellent value microwaves with eco mode and sound on/off feature.</p>
+              <span class="brand-tag">Best Value</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="brand-card">
+              <div class="brand-initial">B</div>
+              <h5>Breville</h5>
+              <p>Premium smart ovens with Combi Wave 3-in-1 functionality.</p>
+              <span class="brand-tag">Premium</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="brand-card">
+              <div class="brand-initial">GE</div>
+              <h5>GE Appliances</h5>
+              <p>Trusted American brand. Excellent OTR and built-in microwave line.</p>
+              <span class="brand-tag">OTR Specialist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHECKLIST -->
+    <section class="checklist-section" id="checklist">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-tag">Before You Buy</span>
+          <h2 class="section-title">Your Pre-Purchase Checklist</h2>
+          <p style="color:#4b7c5c;max-width:500px;margin:0.8rem auto 0;font-size:0.95rem;line-height:1.7;">Check off every item below to make sure you have considered every important factor before buying your microwave.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="checklist-group">
+              <h5><i class="bi bi-house-check"></i> Space & Placement</h5>
+              <div class="checklist-progress-wrap">
+                <div class="checklist-count" id="space-count">0 / 5 checked</div>
+                <div class="checklist-progress-bar"><div class="checklist-progress-fill" id="space-fill" style="width:0%"></div></div>
+              </div>
+              <div class="check-item" data-group="space"><input type="checkbox" id="c1"><label for="c1">Measured the exact space where the microwave will sit</label></div>
+              <div class="check-item" data-group="space"><input type="checkbox" id="c2"><label for="c2">Verified nearby power outlet availability</label></div>
+              <div class="check-item" data-group="space"><input type="checkbox" id="c3"><label for="c3">Checked door swing clearance and ventilation space</label></div>
+              <div class="check-item" data-group="space"><input type="checkbox" id="c4"><label for="c4">Decided countertop, OTR, or built-in installation</label></div>
+              <div class="check-item" data-group="space"><input type="checkbox" id="c5"><label for="c5">Confirmed it fits the dinner plates you use daily</label></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="checklist-group">
+              <h5><i class="bi bi-cpu"></i> Features & Performance</h5>
+              <div class="checklist-progress-wrap">
+                <div class="checklist-count" id="feat-count">0 / 5 checked</div>
+                <div class="checklist-progress-bar"><div class="checklist-progress-fill" id="feat-fill" style="width:0%"></div></div>
+              </div>
+              <div class="check-item" data-group="feat"><input type="checkbox" id="c6"><label for="c6">Chosen minimum wattage needed (900W+ recommended)</label></div>
+              <div class="check-item" data-group="feat"><input type="checkbox" id="c7"><label for="c7">Decided if sensor cooking is a must-have</label></div>
+              <div class="check-item" data-group="feat"><input type="checkbox" id="c8"><label for="c8">Checked if grill or convection function is needed</label></div>
+              <div class="check-item" data-group="feat"><input type="checkbox" id="c9"><label for="c9">Evaluated smart/Wi-Fi connectivity requirements</label></div>
+              <div class="check-item" data-group="feat"><input type="checkbox" id="c10"><label for="c10">Looked up energy efficiency rating (EF score)</label></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="checklist-group">
+              <h5><i class="bi bi-currency-dollar"></i> Budget & Value</h5>
+              <div class="checklist-progress-wrap">
+                <div class="checklist-count" id="budget-count">0 / 4 checked</div>
+                <div class="checklist-progress-bar"><div class="checklist-progress-fill" id="budget-fill" style="width:0%"></div></div>
+              </div>
+              <div class="check-item" data-group="budget"><input type="checkbox" id="c11"><label for="c11">Set a firm budget range before shopping</label></div>
+              <div class="check-item" data-group="budget"><input type="checkbox" id="c12"><label for="c12">Compared at least 3 models in your price range</label></div>
+              <div class="check-item" data-group="budget"><input type="checkbox" id="c13"><label for="c13">Checked warranty length (1 yr parts, 5–10 yr magnetron)</label></div>
+              <div class="check-item" data-group="budget"><input type="checkbox" id="c14"><label for="c14">Read verified customer reviews from multiple sources</label></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="checklist-group">
+              <h5><i class="bi bi-shield-check"></i> Safety & Maintenance</h5>
+              <div class="checklist-progress-wrap">
+                <div class="checklist-count" id="safe-count">0 / 4 checked</div>
+                <div class="checklist-progress-bar"><div class="checklist-progress-fill" id="safe-fill" style="width:0%"></div></div>
+              </div>
+              <div class="check-item" data-group="safe"><input type="checkbox" id="c15"><label for="c15">Checked for child safety lock feature if needed</label></div>
+              <div class="check-item" data-group="safe"><input type="checkbox" id="c16"><label for="c16">Verified UL or ETL safety certification</label></div>
+              <div class="check-item" data-group="safe"><input type="checkbox" id="c17"><label for="c17">Confirmed interior is easy to wipe clean</label></div>
+              <div class="check-item" data-group="safe"><input type="checkbox" id="c18"><label for="c18">Looked up availability of replacement turntable parts</label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUYING TIPS -->
+    <section class="tips-section">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <span class="section-tag">Pro Tips</span>
+            <h2 class="section-title mb-3">Expert Buying Tips</h2>
+            <p style="color:#4b7c5c;line-height:1.7;font-size:0.96rem;">Avoid common mistakes and buyer's remorse with these expert recommendations gathered from appliance specialists and consumer reviews.</p>
+            <img src="https://images.pexels.com/photos/6197119/pexels-photo-6197119.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Expert Tips" class="img-fluid rounded-3 mt-3 shadow" />
+          </div>
+          <div class="col-lg-7">
+            <div class="tip-card">
+              <div class="tip-num">1</div>
+              <div>
+                <h6>Buy Based on Wattage, Not Just Price</h6>
+                <p>A cheaper 700W model will take nearly twice as long as a 1,000W model for the same task, and may heat less evenly. Aim for at least 900W for quality results.</p>
+              </div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-num">2</div>
+              <div>
+                <h6>Don't Overlook the Interior Size</h6>
+                <p>Capacity in cubic feet doesn't always translate directly. Measure the interior width and height — some models are tall but not wide enough for a 12" dinner plate.</p>
+              </div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-num">3</div>
+              <div>
+                <h6>Inverter Technology Is Worth It</h6>
+                <p>Panasonic's inverter technology delivers steady power instead of cycling on and off. This means noticeably better results when cooking proteins and melting chocolate.</p>
+              </div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-num">4</div>
+              <div>
+                <h6>Check the Magnetron Warranty Separately</h6>
+                <p>The magnetron is the heart of a microwave. Look for at least a 5-year warranty on the magnetron, separate from the 1-year standard parts warranty.</p>
+              </div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-num">5</div>
+              <div>
+                <h6>Sensor Cooking Is a Game Changer</h6>
+                <p>If you can afford it, sensor cooking pays off daily. The steam sensor automatically adjusts power and time, preventing overcooked popcorn and dried-out leftovers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-tag">Questions Answered</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">What wattage microwave should I buy?</button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">For most households, a 900W–1,100W microwave is the sweet spot. Below 700W can be frustratingly slow and heat unevenly, while above 1,200W offers diminishing returns for everyday home use. 1,000W is typically the standard in quality mid-range models.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Is a convection microwave worth the extra cost?</button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes — if you bake or roast frequently and lack counter space for both a microwave and a traditional oven. A convection microwave can fully replace a standalone oven for most home cooking. If you only reheat food, the extra cost is not necessary.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">How long do microwave ovens typically last?</button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">A well-maintained microwave typically lasts 7–10 years. Higher-end models with better magnetrons can last 15+ years. The most common failure point is the magnetron, which is why a long magnetron warranty (5–10 years) is an important purchase consideration.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Are microwaves safe to use every day?</button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes. Microwave ovens sold in the United States must meet FDA safety standards. They emit non-ionizing radiation that cannot alter food chemistry in harmful ways. The microwave's metal casing contains radiation inside. Maintained correctly, daily use poses no health risks.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">Should I buy a countertop or over-the-range microwave?</button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Countertop models are more affordable, portable, and easy to install. Over-the-range (OTR) models free up counter space and include a built-in exhaust fan — ideal for smaller kitchens with stovetops beneath. OTR requires installation and costs more but integrates seamlessly into the kitchen.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <h2>Ready to Make the Right Choice?</h2>
+        <p>Now that you know what to look for, explore the full feature breakdown to compare types and capabilities.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="features.html" class="btn btn-green">See Features & Types</a>
+          <a href="index.html" class="btn btn-outline-green">Back to Home</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <h5><i class="bi bi-broadcast-pin me-2"></i>MicroWave Guide</h5>
+            <p style="font-size:0.88rem;line-height:1.7;color:rgba(255,255,255,0.6);">Your comprehensive resource for everything about microwave ovens — from history and science to buying advice and cooking tips.</p>
+          </div>
+          <div class="col-md-2">
+            <h5>Pages</h5>
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="guide.html">Buying Guide</a>
+          </div>
+          <div class="col-md-3">
+            <h5>Guide Sections</h5>
+            <a href="#quiz">Find Your Type Quiz</a>
+            <a href="#checklist">Pre-Purchase Checklist</a>
+            <a href="#">Budget Tiers</a>
+            <a href="#">Top Brands</a>
+          </div>
+          <div class="col-md-3">
+            <h5>Resources</h5>
+            <a href="#">Safety Guidelines</a>
+            <a href="#">Cooking Tips</a>
+            <a href="#">Maintenance Guide</a>
+            <a href="#">FAQ</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="mb-0">&copy; 2026 MicroWave Guide. All rights reserved. | Educational Resource</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      let currentStep = 1;
+      const totalSteps = 4;
+      const answers = {};
+
+      const results = {
+        getResult() {
+          if (answers[3] === 'bake' || answers[3] === 'premium') return { type: 'Convection Microwave', desc: 'With a need for baking and premium features, a convection microwave is your best match — combining a full oven, grill, and microwave in one appliance.' };
+          if (answers[3] === 'cook' || answers[3] === 'mid') return { type: 'Grill Microwave', desc: 'For everyday cooking and grilling with a reasonable budget, a grill microwave offers the perfect balance of functionality and value.' };
+          if (answers[4] === 'above') return { type: 'Over-the-Range Microwave', desc: 'Since you have space above your stove, an over-the-range microwave is a smart choice — saving counter space and adding built-in ventilation.' };
+          if (answers[1] === 'large' || answers[2] === 'large') return { type: 'Convection Microwave', desc: 'For a large household with heavy daily use, a convection microwave\'s extra capacity and versatility is the most efficient choice.' };
+          return { type: 'Solo Microwave', desc: 'Based on your needs, a reliable solo microwave is the ideal match — simple, affordable, and perfect for everyday reheating and defrosting tasks.' };
+        }
+      };
+
+      document.querySelectorAll('.quiz-option').forEach(option => {
+        option.addEventListener('click', function() {
+          const step = this.closest('.quiz-step');
+          step.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+          this.classList.add('selected');
+          answers[currentStep] = this.dataset.val;
+          document.getElementById('quiz-next').disabled = false;
+        });
+      });
+
+      function quizNext() {
+        if (!answers[currentStep]) return;
+        if (currentStep < totalSteps) {
+          document.getElementById('step' + currentStep).classList.remove('active');
+          currentStep++;
+          document.getElementById('step' + currentStep).classList.add('active');
+          const pct = (currentStep / totalSteps) * 100;
+          document.getElementById('quiz-bar').style.width = pct + '%';
+          document.getElementById('quiz-progress-label').textContent = 'Question ' + currentStep + ' of ' + totalSteps;
+          document.getElementById('quiz-back').style.display = 'inline-block';
+          if (currentStep === totalSteps) {
+            document.getElementById('quiz-next').textContent = 'Get My Result';
+            document.getElementById('quiz-next').innerHTML = 'Get My Result <i class="bi bi-magic ms-1"></i>';
+          }
+        } else {
+          const result = results.getResult();
+          document.getElementById('result-type').textContent = result.type;
+          document.getElementById('result-desc').textContent = result.desc;
+          document.getElementById('step' + currentStep).classList.remove('active');
+          document.getElementById('quiz-result').style.display = 'block';
+          document.getElementById('quiz-nav').style.display = 'none';
+          document.getElementById('quiz-bar').style.width = '100%';
+          document.getElementById('quiz-progress-label').textContent = 'Quiz Complete!';
+        }
+      }
+
+      function quizBack() {
+        if (currentStep > 1) {
+          document.getElementById('step' + currentStep).classList.remove('active');
+          currentStep--;
+          document.getElementById('step' + currentStep).classList.add('active');
+          const pct = (currentStep / totalSteps) * 100;
+          document.getElementById('quiz-bar').style.width = pct + '%';
+          document.getElementById('quiz-progress-label').textContent = 'Question ' + currentStep + ' of ' + totalSteps;
+          document.getElementById('quiz-next').innerHTML = 'Next <i class="bi bi-arrow-right ms-1"></i>';
+          if (currentStep === 1) document.getElementById('quiz-back').style.display = 'none';
+        }
+      }
+
+      function updateChecklist(group, total) {
+        const items = document.querySelectorAll(`[data-group="${group}"] input[type="checkbox"]`);
+        let checked = 0;
+        items.forEach(cb => { if (cb.checked) checked++; });
+        document.getElementById(group + '-count').textContent = checked + ' / ' + total + ' checked';
+        document.getElementById(group + '-fill').style.width = (checked / total * 100) + '%';
+      }
+
+      document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', function() {
+          const item = this.closest('.check-item');
+          if (this.checked) item.classList.add('done');
+          else item.classList.remove('done');
+          const group = item.dataset.group;
+          const total = document.querySelectorAll(`[data-group="${group}"] input`).length;
+          updateChecklist(group, total);
+        });
+      });
+    </script>
+  </body>
+</html>
